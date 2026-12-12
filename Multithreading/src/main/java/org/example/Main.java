@@ -12,7 +12,11 @@ public class Main {
         thread1.start();
 
         Thread thread2 = new Thread(new Thread2(),"MyThread2");
+        // new Thread2() -> Instance of runnable interface is created and passed to thread2 constructor. Thread2 class implements Runnable interface and overrides run method. So, when thread2.start() is called, it will execute the run method of Thread2 class in a new thread.
+        // MyThread2 -> thread name
         thread2.start();
+
+        // What happens when new Theead().run() -> nothing because target is null , we have to pass instance on runnable interface.
 
         // Why we are using Runnable in Thread ?
         // Because I want to extend my child Thread from  Runnable it is possible by Multiple Interface which is allowed in java.

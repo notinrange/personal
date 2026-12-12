@@ -31,7 +31,7 @@ class Transaction{
 
     @Override
     public String toString() {
-        return "Transaction{" +
+        return "Transaction {" +
                 "transactionId='" + transactionId + '\'' +
                 ", transactionType=" + transactionType +
                 ", amount=" + amount +

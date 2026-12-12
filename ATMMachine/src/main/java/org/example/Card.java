@@ -1,6 +1,6 @@
 package org.example;
 
-class Card{
+class Card {
     private String cardNumber;
     private String accountId;
     private int pin;
