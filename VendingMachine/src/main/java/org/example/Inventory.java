@@ -4,7 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class Inventory {
-    private Map<String,Product> products; // code->product
+    private Map<String,Product> products; // code-> product
     private Map<String,Integer> stock; // code-> quantity
 
     public Inventory(){
@@ -15,7 +15,7 @@ public class Inventory {
     public void addProduct(Product p, int qty){
         products.put(p.getCode(),p);
         stock.put(p.getCode(), stock.getOrDefault(p.getCode(),0) + qty);
-        System.out.println("Stocked: "+ p + " x" + qty);
+        System.out.println("Stocked: " + p + " x " + qty);
     }
 
     public Product getProduct(String code){
@@ -31,7 +31,7 @@ public class Inventory {
     }
 
     public  boolean hasAnyStock(){
-        return stock.values().stream().anyMatch(q ->q >0);
+        return stock.values().stream().anyMatch(q ->q>0);
     }
 
     public  void printStock(){
