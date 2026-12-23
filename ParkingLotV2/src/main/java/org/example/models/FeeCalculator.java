@@ -7,7 +7,7 @@ import java.util.Map;
 public class FeeCalculator {
 
     private static  final Map<VehicleType,Double> RATES = Map.of(
-            VehicleType.MOTORCYCLE,20.0,
+            VehicleType.SMALL,20.0,
             VehicleType.COMPACT,40.0,
             VehicleType.LARGE, 60.0
     );
