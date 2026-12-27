@@ -2,6 +2,51 @@
 
 **Floor pe spot, spot pe gaadi. Ticket mein dono, payment pe azaadi.**
 
+## Interview mein shuru kaise karun?
+
+**Bas 4 sawaal yaad rakho** — Kya banana hai? Kaise chalega? Kya galat ho sakta hai? Kitna load sambhaalna hai?
+
+“Ek multi-floor parking lot maan loon? Pehle entry se exit tak ek gaadi ka flow samajhte hain. Phir do gates pe ek saath entry ka case lenge.”
+
+### Pehle interviewer se kya poochun?
+
+Pehle do sawaal se shuru karo. Baaki details flow ke saath confirm karo.
+
+| Sawaal | Is project mein kya maana hai? |
+| --- | --- |
+| Kitne lots aur gates hain? | Ek singleton lot, multiple floors. Gates alag se model nahi kiye. |
+| Kaunsi gaadi kis spot mein lag sakti hai? | Bike SMALL, car COMPACT, truck LARGE. Exact match chahiye. |
+| Nearest spot chahiye ya pehla khaali? | Floors aur spots jis order mein add hue, usmein pehla matching spot. |
+| Exit pe ticket ID deni hai ya plate? | Licence plate se active ticket milta hai. |
+| Billing ka rule aur payment options kya hain? | Minimum ek ghanta. Poore minutes ko next hour tak round up karte hain. Cash ya card. |
+| Reservation, lost ticket aur payment retry bhi chahiye? | Ye flows demo mein nahi hain. |
+
+### Functional requirements (FR) — user kya kar sakta hai?
+
+1. Entry pe duplicate plate roko. Matching spot mile toh occupy karo aur ticket do.
+2. Ticket mein vehicle, spot aur entry time rakho. Plate se ticket dhoondh pao.
+3. Exit pe duration aur vehicle type se fee nikalo. Payment ke baad spot free karo aur active ticket hatao.
+
+### Interview mein flow kaise bataun?
+
+Car aayi → plate check → COMPACT spot → ticket → 61 minute baad exit → ₹80 → payment → spot free.
+
+**Spot nahi mila?** Entry reject hogi, ticket nahi banega. **Plate nahi mili?** Exit fee calculate karne se pehle rukega.
+
+**Interviewer pooche “Payment fail ho gaya toh?”** Abhi `pay()` ka return type `void` hai. Failure ka explicit result nahi hai. Design extend karte waqt payment confirm hone tak ticket active aur spot occupied rakho. Retry par ek hi payment do baar charge na ho.
+
+### Non-functional requirements (NFR) — system kitna bharosemand aur fast ho?
+
+Ye design goals interviewer se confirm karo. Demo inki guarantee nahi deta.
+
+| Quality | Kya poochna ya check karna hai? | Design pe kya asar padega? |
+| --- | --- | --- |
+| Concurrency | Do gates ek hi last spot maangein toh sirf ek ticket bane. | Spot check, booking aur ticket update ek saath protect karne honge. |
+| Performance | Peak time pe kitni gaadiyan per minute aur kitna wait acceptable hai? | Abhi linear scan hai. Zaroorat pade toh type ke hisaab se free spots index karo. |
+| Recovery | Restart ke baad bhi active ticket aur occupied spot match karein. | Abhi data memory mein hai. Dono updates ek database transaction mein save kar sakte hain. |
+
+**Ab UML pe aao.** “Kaun aaya, kahaan park hua, kitni der ruka?” In teen sawaalon ko ek saath jodne wali class `ParkingTicket` hai.
+
 ## 1. Jagah kaun dhoondhta hai?
 
 ```mermaid

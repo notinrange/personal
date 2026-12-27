@@ -9,8 +9,8 @@ public class Main {
     static void main() {
         ParkingLot lot = ParkingLot.getInstance("DLF Cyber Hub Parking");
         ParkingFloor f1 = new ParkingFloor(1);
-        f1.addSpot(new ParkingSpot("B1-01", VehicleType.MOTORCYCLE));
-        f1.addSpot(new ParkingSpot("B1-02", VehicleType.MOTORCYCLE));
+        f1.addSpot(new ParkingSpot("B1-01", VehicleType.SMALL));
+        f1.addSpot(new ParkingSpot("B1-02", VehicleType.SMALL));
         f1.addSpot(new ParkingSpot("B1-03", VehicleType.COMPACT));
         f1.addSpot(new ParkingSpot("B1-04", VehicleType.COMPACT));
         f1.addSpot(new ParkingSpot("B1-05", VehicleType.LARGE));
